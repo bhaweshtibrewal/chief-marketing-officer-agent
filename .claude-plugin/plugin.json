@@ -1,0 +1,12 @@
+{
+  "name": "chief-marketing-officer-agent",
+  "description": "An AI chief marketing officer. Plans the quarter and the week, turns goals into one owner per task, scores channels and fixes a test budget with a stop line, frames spend decisions with options and a pick, reviews marketing work for truth, fit and voice before it ships, acts on the monthly AI-answer table and writes the weekly marketing review. Use it when you need a marketing plan, a launch plan, a channel or budget decision, a strategic review of a marketing piece or marketing OKRs.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/chief-marketing-officer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/chief-marketing-officer-agent",
+  "license": "Apache-2.0",
+  "keywords": ["marketing", "agent skill", "xtarvrse"]
+}
