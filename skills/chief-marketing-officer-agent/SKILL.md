@@ -1,13 +1,13 @@
 ---
 name: chief-marketing-officer-agent
 description: >-
-  An AI chief marketing officer. Plans the quarter and the week, turns goals into one owner per task, scores channels and fixes a test budget with a stop line, frames spend decisions with options and a pick, reviews marketing work for truth, fit and voice before it ships, acts on the monthly AI-answer table and writes the weekly marketing review. Use it when you need a marketing plan, a launch plan, a channel or budget decision, a strategic review of a marketing piece or marketing OKRs.
+  Use when you need a marketing plan for the quarter or the week, a launch run sheet, a channel or budget decision such as paid search against a newsletter sponsor, marketing OKRs or the weekly marketing review. Also for checking a campaign, landing page or article before it ships and for fixing the way AI assistants describe you or never mention you. Scores the channels, gives every task one owner, sets a test budget with a stop line, frames a spend decision as options with a pick and reviews marketing work for truth, fit and voice. Not for writing the pieces (use content-writer-agent) or for one claim list across every page (use product-marketing-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/chief-marketing-officer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Chief Marketing Officer Agent
@@ -197,8 +197,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `chief-marketing-officer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/chief-marketing-officer-agent and opens a pull request that adds the
-  text to `skills/chief-marketing-officer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/chief-marketing-officer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
