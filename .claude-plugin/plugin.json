@@ -1,7 +1,7 @@
 {
   "name": "chief-marketing-officer-agent",
   "description": "Use when you need a marketing plan for the quarter or the week, a launch run sheet, a channel or budget decision such as paid search against a newsletter sponsor, marketing OKRs or the weekly marketing review. Also for checking a campaign, landing page or article before it ships and for fixing the way AI assistants describe you or never mention you. Scores the channels, gives every task one owner, sets a test budget with a stop line, frames a spend decision as options with a pick and reviews marketing work for truth, fit and voice. Not for writing the pieces (use content-writer-agent) or for one claim list across every page (use product-marketing-manager-agent).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
