@@ -2,6 +2,14 @@
 
 All notable changes to Chief Marketing Officer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New `scripts/week_plan.py`: reads a log of hours, visits and sign-ups per channel, says keep, stop, wait or too slow with the reason and fills next week's hours. It never plans more hours than you have.
+- New `references/channel-anchors.md`: what earns a 1, 2 or 3 on each question, twelve channels one person can run with hours, first sign and stop line. A table shows the number of visits after which "no sign-up" is a no.
+- The default is one founder with a few hours. Owners, hand-offs and OKRs are for a team and sit in the references.
+- The monthly AI answer check has a version one person can do.
+- The worked example starts with one founder's third week. The firm of 25 follows. `examples/` holds the log. Tests run in CI.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

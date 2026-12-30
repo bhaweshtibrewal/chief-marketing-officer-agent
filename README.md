@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-marketing-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/chief-marketing-officer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Chief Marketing Officer Agent** is a free, open-source AI agent skill. It plans marketing, gives each task one owner, reviews work before it ships, frames spend decisions and reports weekly. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Which channel gets no more of your hours</h3>
+
+Hours, visits and sign-ups per week go in. Part of a captured run of `week_plan.py` on the invented log in `examples/`:
+
+```text
+$ python3 week_plan.py log.csv --hours 5 --need 3
+KEEP  Answers in two forums: 4.3% of visits sign up and you need 3.0%. 0.9 hours for one sign-up.
+WAIT  Clinic software directory: 34 of the 100 visits a first answer needs. Weeks left at this pace: 2. 1.5 hours for one sign-up.
+SLOW  LinkedIn posts: 8 visits a week. A first answer needs 100 visits, that is 11 more weeks. 4.5 hours for one sign-up.
+STOP  Newsletter ad: 8 sign-ups were due from 250 visits and 2 came. Bad luck alone does that less than 1 time in 20. 0.8 hours for one sign-up.
+
+NEXT WEEK, 5 hours
+  0.5 h  write down this week's numbers
+  3 h  Answers in two forums (keep)
+  1.5 h  Clinic software directory (test)
+```
+
+With too few visits it says how many are missing instead of naming a winner.
 
 <h3>Goals that start from a number</h3>
 
@@ -60,6 +79,8 @@ The review shows sign-ups against the goal and how often AI assistants named you
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
+- **Keep, stop or wait.** `scripts/week_plan.py` judges each channel on your own numbers and fills next week's hours, never more than you have.
+- **Scores with anchors.** `references/channel-anchors.md` says what earns a 1, 2 or 3 and gives twelve channels one person can run, each with a stop line.
 The Chief Marketing Officer agent plans, delegates, reviews and reports marketing work.
 
 1. **State check.** Writes down what is true today before planning: what is public, what is live, what is still open.
@@ -105,10 +126,9 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/chief-marketing-officer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads what ships today and which channels are already in use, then asks for the goal and the spend limit. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+The skill works first and sets up later. It asks for your numbers per channel (three facts if you have tried nothing yet) and
+answers with a week. It can save your answers in `.crew/chief-marketing-officer-agent.md`, next to `.crew/profile.md` (shared by every crew member), after
+you agree. Say "reconfigure" later to change them. No secrets are stored, only environment variable names.
 
 ## How it works
 
@@ -279,6 +299,9 @@ Installer commands change between versions. If one fails, check it against your 
 skills/chief-marketing-officer-agent/SKILL.md          the workflow (Agent Skills format)
 skills/chief-marketing-officer-agent/references/       playbooks, templates and checklists the workflow loads
 AGENTS.md                         the same workflow for other agents
+tests/                            plain-assert tests (python3 tests/run_all.py)
+skills/chief-marketing-officer-agent/scripts/week_plan.py   keep, stop or wait plus next week's hours
+examples/                         an invented log
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -296,6 +319,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/chief-marketing-officer-agent   # the skills-ref package installs agentskills
 ```
 
