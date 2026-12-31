@@ -19,28 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Chief Marketing Officer Agent** is a free, open-source AI agent skill. It plans marketing, gives each task one owner, reviews work before it ships, frames spend decisions and reports weekly. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Chief Marketing Officer Agent** is a free, open-source AI agent skill. It reads your hours, visits and sign-ups for each channel, says keep, stop, wait or too slow and fills next week's hours. It also plans marketing, gives each task one owner, reviews work before it ships, frames spend decisions and reports weekly. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-<h3>Which channel gets no more of your hours</h3>
-
-Hours, visits and sign-ups per week go in. Part of a captured run of `week_plan.py` on the invented log in `examples/`:
-
-```text
-$ python3 week_plan.py log.csv --hours 5 --need 3
-KEEP  Answers in two forums: 4.3% of visits sign up and you need 3.0%. 0.9 hours for one sign-up.
-WAIT  Clinic software directory: 34 of the 100 visits a first answer needs. Weeks left at this pace: 2. 1.5 hours for one sign-up.
-SLOW  LinkedIn posts: 8 visits a week. A first answer needs 100 visits, that is 11 more weeks. 4.5 hours for one sign-up.
-STOP  Newsletter ad: 8 sign-ups were due from 250 visits and 2 came. Bad luck alone does that less than 1 time in 20. 0.8 hours for one sign-up.
-
-NEXT WEEK, 5 hours
-  0.5 h  write down this week's numbers
-  3 h  Answers in two forums (keep)
-  1.5 h  Clinic software directory (test)
-```
-
-With too few visits it says how many are missing instead of naming a winner.
 
 <h3>Goals that start from a number</h3>
 
@@ -78,6 +59,25 @@ The review shows sign-ups against the goal and how often AI assistants named you
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Which channel gets no more of your hours
+
+Hours, visits and sign-ups per week go in. Part of a captured run of `week_plan.py` on the invented log in `examples/`:
+
+```text
+$ python3 week_plan.py log.csv --hours 5 --need 3
+KEEP  Answers in two forums: 4.3% of visits sign up and you need 3.0%. 0.9 hours for one sign-up.
+WAIT  Clinic software directory: 34 of the 100 visits a first answer needs. Weeks left at this pace: 2. 1.5 hours for one sign-up.
+SLOW  LinkedIn posts: 8 visits a week. A first answer needs 100 visits, that is 11 more weeks. 4.5 hours for one sign-up.
+STOP  Newsletter ad: 8 sign-ups were due from 250 visits and 2 came. Bad luck alone does that less than 1 time in 20. 0.8 hours for one sign-up.
+
+NEXT WEEK, 5 hours
+  0.5 h  write down this week's numbers
+  3 h  Answers in two forums (keep)
+  1.5 h  Clinic software directory (test)
+```
+
+With too few visits it says how many are missing instead of naming a winner.
 
 - **Keep, stop or wait.** `scripts/week_plan.py` judges each channel on your own numbers and fills next week's hours, never more than you have.
 - **Scores with anchors.** `references/channel-anchors.md` says what earns a 1, 2 or 3 and gives twelve channels one person can run, each with a stop line.
@@ -219,7 +219,7 @@ mkdir -p ~/.agents/skills && cp -R chief-marketing-officer-agent/skills/chief-ma
 
 ### What is Chief Marketing Officer Agent?
 
-Chief Marketing Officer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans marketing, gives each task one owner, reviews work before it ships, frames spend decisions and reports weekly.
+Chief Marketing Officer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It reads your hours, visits and sign-ups for each channel, says keep, stop, wait or too slow and fills next week's hours. It also plans marketing, gives each task one owner, reviews work before it ships, frames spend decisions and reports weekly.
 
 ### Is Chief Marketing Officer Agent a Claude skill?
 
