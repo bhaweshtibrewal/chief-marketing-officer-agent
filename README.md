@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Chief Marketing Officer Agent: Plan marketing, assign owners, review work and report weekly. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Chief Marketing Officer Agent: See which channel gets no more of your hours, from your own visits and sign-ups. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Chief Marketing Officer Agent: AI CMO agent
 
-<h3>Get a quarter plan where every task has an owner and every test has a stop line.</h3>
+<h3>See which channel gets no more of your hours, from your own visits and sign-ups.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a draft page claims payments are built in, and the review finds it is not true today." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of week_plan.py on an invented log: one channel to keep, one to wait for, one too slow, one to stop and next week's five hours." width="100%"></picture></p>
 
 </div>
 
@@ -23,17 +23,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Goals that start from a number</h3>
-
-<img align="right" src="assets/row-1.svg" alt="Goals that start from a number: quoted from the worked example" width="470">
-
-Each outcome is set against today's baseline, so you can see later whether it moved.
-
-<br clear="all">
-
 <h3>Channels scored before money moves</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Channels scored before money moves: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Channels scored before money moves: quoted from the worked example" width="470">
 
 You see which channel goes first, which waits and what the first test may cost.
 
@@ -41,7 +33,7 @@ You see which channel goes first, which waits and what the first test may cost.
 
 <h3>A test that knows when to stop</h3>
 
-<img align="right" src="assets/row-3.svg" alt="A test that knows when to stop: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="A test that knows when to stop: quoted from the worked example" width="470">
 
 Every test gets a budget and a stop line, so a weak channel ends on a date and not on a hunch.
 
@@ -49,7 +41,7 @@ Every test gets a budget and a stop line, so a weak channel ends on a date and n
 
 <h3>A monthly report with AI answers</h3>
 
-<img align="right" src="assets/row-4.svg" alt="A monthly report with AI answers: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="A monthly report with AI answers: quoted from the worked example" width="470">
 
 The review shows sign-ups against the goal and how often AI assistants named you.
 
@@ -94,6 +86,20 @@ The Chief Marketing Officer agent plans, delegates, reviews and reports marketin
    already open (marketplaces and registries) are scored before owned audience.
 
 It writes plans, verdicts, memos and reviews as plain text or Markdown in your project.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/chief-marketing-officer-agent
+cd chief-marketing-officer-agent/examples
+python3 ../skills/chief-marketing-officer-agent/scripts/week_plan.py log.csv --hours 5 --need 3 | head -11
+```
 
 </details>
 
