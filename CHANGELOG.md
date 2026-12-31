@@ -2,6 +2,12 @@
 
 All notable changes to Chief Marketing Officer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Chief Marketing Officer: put your marketing hours where customers come from". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New `scripts/week_plan.py`: reads a log of hours, visits and sign-ups per channel, says keep, stop, wait or too slow with the reason and fills next week's hours. It never plans more hours than you have.
