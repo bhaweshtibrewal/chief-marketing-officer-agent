@@ -2,6 +2,17 @@
 
 All notable changes to Chief Marketing Officer are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+Fixes in `scripts/week_plan.py`. Each one has a test that failed before:
+
+- A log that cannot be read now ends with exit code 2 as the help text says. It ended with 1, which means that a channel should stop.
+- A number with a decimal comma such as 1,50 was read as 150. The run now stops and names the row. The same goes for 1.234, which can mean two things.
+- A number such as 2,000 without quotes moved the rest of its row one column on without a word. The run now stops and names the row.
+- An empty cell for visits or sign-ups was counted as 0. The run now asks for the number.
+- In a week of 1 hour the channel that works got no time and the test got all of it. What works now comes first.
+- With one channel that works and nothing to test the plan left out the one open test. It is back.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

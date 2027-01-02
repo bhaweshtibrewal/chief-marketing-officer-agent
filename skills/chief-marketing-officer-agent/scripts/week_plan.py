@@ -24,7 +24,9 @@ UNLIKELY = 0.05  # a result this unlikely for a channel that works is called a n
 
 def num(text):
     t = re.sub(r"[\s$€£₹]", "", str(text))
-    if not re.fullmatch(r"\d+(\.\d+)?|\d{1,3}(,\d{2,3})+(\.\d+)?", t):
+    if re.fullmatch(r"[1-9]\d{0,2}(\.\d{3})+", t):
+        raise argparse.ArgumentTypeError(f"\"{text}\" can be thousands or a decimal. Write it like 1,234 or 1.5")
+    if not re.fullmatch(r"\d+(\.\d+)?|[1-9]\d{0,2}(,\d{2,3})*,\d{3}(\.\d+)?", t):
         raise argparse.ArgumentTypeError(f"\"{text}\" is not a number. Write it like 1,234.50")
     return float(t.replace(",", ""))
 
@@ -42,8 +44,12 @@ def load(path):
             reader = csv.DictReader(fh)
             names = [n.strip().lower() for n in reader.fieldnames or []]
             reader.fieldnames = names or None
-            rows = [{k: (v or "").strip() for k, v in r.items() if k} for r in reader] if names else []
-    except (OSError, UnicodeDecodeError) as e:
+            rows = []
+            for n, r in enumerate(reader if names else [], 2):
+                if any((v or "").strip() for v in r.get(None) or []):
+                    raise SystemExit(f"week_plan: row {n} has more values than columns. Put a number like \"1,234\" in quotes")
+                rows.append({k: (v or "").strip() for k, v in r.items() if k})
+    except (OSError, UnicodeDecodeError, csv.Error) as e:
         raise SystemExit(f"week_plan: cannot read {path}: {e}")
     gone = [c for c in ("week", "channel", "hours", "visits", "signups") if c not in names]
     if gone:
@@ -56,6 +62,9 @@ def load(path):
             r["week"] = datetime.date.fromisoformat(r["week"])
         except ValueError:
             raise SystemExit(f"week_plan: row {n}: \"{r['week']}\" is not a date like 2026-11-09")
+        for c in ("visits", "signups"):
+            if not r[c]:
+                raise SystemExit(f"week_plan: row {n}, {c}: nothing written. Write 0 when there were none, leave the row out when you do not know")
         for c in ("hours", "visits", "signups", "spend"):
             try:
                 r[c] = num(r.get(c) or "0")
@@ -120,13 +129,14 @@ def fill(channels, hours):
     plan, left = [("write down this week's numbers", 0.5)], hours - 0.5
     if left < 0.5:
         return [("write down this week's numbers", min(hours, 0.5))]
+    if len(keep) + len(test) < 2:
+        test = test + [{"channel": "one new channel from references/channel-anchors.md", "new": True}]
     share = half(left * (0.7 if keep and test else 1.0 if keep else 0.0))
     for i, c in enumerate(keep):
         h = half(share * (0.6 if len(keep) == 2 and i == 0 else 0.4 if len(keep) == 2 else 1))
+        h = max(h, 0.5) if i == 0 else h  # a short week goes to what works before it goes to a test
         plan.append((c["channel"] + " (keep)", h))
         left -= h
-    if len(keep) + len(test) < 2:
-        test = test + [{"channel": "one new channel from references/channel-anchors.md", "new": True}]
     for i, c in enumerate(test):
         h = half(left / (len(test) - i))
         plan.append((c["channel"] + ("" if c.get("new") else " (test)"), h))
@@ -144,7 +154,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.need >= 100 or a.need < 0.1:
         ap.error("--need is sign-ups in 100 visits. For 3 in 100 write 3, not 0.03")
-    rows = load(a.log)
+    try:
+        rows = load(a.log)
+    except SystemExit as e:  # a text would leave with 1, which means that a channel should stop
+        print(e, file=sys.stderr)
+        return 2
     got = judge(rows, a.need / 100)
     weeks = sorted({r["week"] for r in rows})
     print(f"{len(weeks)} week{'s' if len(weeks) > 1 else ''}, {weeks[0]} to {weeks[-1]}: {sum(r['hours'] for r in rows):g} hours, {sum(r['signups'] for r in rows):g} sign-ups\n")

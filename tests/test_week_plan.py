@@ -71,3 +71,41 @@ def test_example_in_the_text_is_the_real_run():
     for line in said.splitlines():
         if line.startswith(("KEEP", "WAIT", "SLOW", "STOP", "  ")):
             assert line in shown, line
+
+
+# Found in the script sweep of 2 January 2027. Each of these failed before v0.5.3.
+def test_a_log_that_cannot_be_read_is_exit_2_not_stop():
+    for text in ("", HEAD, HEAD + "x,A,1,10,1\n", "week,channel\n"):
+        rc, said = run(text)
+        assert rc == 2 and "week_plan: " in said, (rc, said)
+
+
+def test_a_decimal_comma_is_not_a_thousand():
+    for row in ('2026-11-02,A,"1,50",100,5', "2026-11-02,A,1,1.234,0", '2026-11-02,A,"0,125",100,5'):
+        rc, said = run(HEAD + row + "\n")
+        assert rc == 2 and "row 2" in said, said
+    assert wp.num("1,50,000") == 150000 and wp.num("12,345.50") == 12345.5 and wp.num("0.125") == 0.125
+
+
+def test_a_thousand_without_quotes_does_not_shift_the_row():
+    rc, said = run(HEAD + "2026-11-02,A,1,2,000,3\n")
+    assert rc == 2 and "row 2 has more values than columns" in said, said
+    assert run(HEAD + "2026-11-02,A,1,100,5,,\n")[0] == 0
+
+
+def test_an_empty_count_is_not_zero():
+    for row, word in (("2026-11-02,A,1,,", "visits"), ("2026-11-02,A,1,40,", "signups")):
+        rc, said = run(HEAD + row + "\n")
+        assert rc == 2 and f"row 2, {word}: nothing written" in said, said
+
+
+def test_what_works_comes_first_in_a_short_week():
+    text = HEAD + "2026-11-02,A,1,100,5\n2026-11-02,B,1,40,0\n"
+    assert "0.5 h  A (keep)" in run(text, "--hours", "1", "--need", "3")[1]
+    said = run(text + "2026-11-02,C,1,100,6\n", "--hours", "1.5", "--need", "3")[1]
+    assert "0.5 h  C (keep)" in said and "0.5 h  B (test)" in said, said
+
+
+def test_one_channel_that_works_leaves_room_for_one_test():
+    said = run(HEAD + "2026-11-02,A,1,100,5\n")[1]
+    assert "3 h  A (keep)" in said and "1.5 h  one new channel" in said, said
